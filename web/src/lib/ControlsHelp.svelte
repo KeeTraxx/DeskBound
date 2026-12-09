@@ -48,8 +48,11 @@
       </dd>
     {/each}
 
+    <dt>Mouse / touch</dt>
+    <dd>click or tap the Game Boy's own buttons — the D-pad rocks toward where you press</dd>
+
     <dt>Camera</dt>
-    <dd>drag to orbit, scroll to zoom</dd>
+    <dd>drag anywhere else to orbit, scroll to zoom</dd>
   </dl>
   <p class="note">
     Keys are bound by position, not by label — on a non-QWERTY layout, A and B are

@@ -33,7 +33,7 @@
   ondrop={onDrop}
 />
 
-<GameBoyScene screen={emulator.screen} onerror={(message) => (emulator.error = message)} />
+<GameBoyScene screen={emulator.screen} joypad={emulator} onerror={(message) => (emulator.error = message)} />
 
 <div class="hud top-left">
   <RomPanel {emulator} {romUrl} />

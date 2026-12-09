@@ -1,4 +1,5 @@
 import { GameKoi, type Button, type ButtonEvent } from 'game-koi'
+import type { Joypad } from './gameboy-scene'
 
 // Game Boy LCD resolution; GameKoi resizes its canvas to this anyway.
 const WIDTH = 160
@@ -11,7 +12,7 @@ const HEIGHT = 144
  * it exists to be read as a texture (see `GameBoyScene`), so anything else that
  * wants the live picture can take `emulator.screen` too.
  */
-export class Emulator {
+export class Emulator implements Joypad {
   readonly screen: HTMLCanvasElement
   romName = $state<string | null>(null)
   error = $state<string | null>(null)
@@ -19,6 +20,7 @@ export class Emulator {
   pressed = $state.raw<ReadonlySet<Button>>(new Set())
 
   private koi: GameKoi | null = null
+  private readonly resetListeners = new Set<() => void>()
 
   constructor() {
     this.screen = document.createElement('canvas')
@@ -36,6 +38,8 @@ export class Emulator {
     this.error = null
     try {
       if (this.koi) {
+        // Emits a release for everything the old machine held, which is what puts
+        // the model's buttons (and the key hints) back to rest.
         this.koi.loadRom(rom)
       } else {
         this.koi = await GameKoi.create({
@@ -50,6 +54,8 @@ export class Emulator {
         this.koi.on('press', track)
         this.koi.on('release', track)
       }
+      // Holds made before now only moved the model; the new machine never saw them.
+      for (const listener of this.resetListeners) listener()
       this.romName = name
     } catch (e) {
       this.fail(e)
@@ -73,6 +79,24 @@ export class Emulator {
     } catch (e) {
       this.fail(e)
     }
+  }
+
+  /** Null until a ROM is running: there is no joypad to read before that. */
+  get held(): ReadonlySet<Button> | null {
+    return this.koi ? this.pressed : null
+  }
+
+  press(button: Button) {
+    this.koi?.press(button)
+  }
+
+  release(button: Button) {
+    this.koi?.release(button)
+  }
+
+  onReset(listener: () => void) {
+    this.resetListeners.add(listener)
+    return () => this.resetListeners.delete(listener)
   }
 
   dispose() {
