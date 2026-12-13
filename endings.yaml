@@ -1,0 +1,74 @@
+# DeskBound — the Friday-night report card.
+#
+# Compiled by tools/gen_enemies.py (same run as enemies.yaml) into the custom
+# script "EndingScript". Add it to the ending scene's On Init, after
+# AttachStatsButton. The week reaches that scene on its own: sleeping (or
+# fainting) after Friday sends `home` there.
+#
+# What the player sees, in order:
+#   1. every `recap` line whose condition holds (or that has none)
+#   2. every `remarks` line whose condition holds (or that has none)
+#   3. exactly ONE verdict — the first whose condition holds; the last verdict
+#      has no condition and catches everyone else
+#   4. `the_end`, after which every variable is reset and the game returns to
+#      the title, so a new game really is a new week
+#
+# Conditions:   when: total_won >= 12
+#               when: [the_meeting_won >= 1, total_lost == 0]   # list = all of
+# One comparison each: <variable> <op> <number or variable>, op one of
+# == != < <= > >=. "Either of" is what verdict order is for. Any global
+# variable works, but the counters are the point:
+#   <enemy>_won / <enemy>_fled / <enemy>_lost   per enemy (see enemies.yaml)
+#   total_won / total_fled / total_lost         the whole week
+# A name that doesn't exist fails the generator, so typos can't hide.
+#
+# Text works like enemies.yaml: write prose, it is wrapped to the real text
+# box and paged every three lines; a list of strings is variants, one rolled
+# at random. {variable} prints a variable's value, e.g. {total_won}.
+#
+# The thresholds below are placeholders — a week is roughly 15-30 fights, but
+# that is a guess until the encounter pool settles. Run
+#   uv run tools/gen_enemies.py --simulate
+# to see how often each verdict comes up across random weeks.
+
+recap:
+  - "Friday, 17:00. The week is over."
+  - "Somebody has to write your review. It is you."
+  - when: total_won >= 1
+    text: "Things dealt with: {total_won}."
+  - when: total_won == 0
+    text: "Things dealt with: none. It was a quiet week."
+  - when: total_fled >= 1
+    text: "Things walked away from: {total_fled}. Strategically."
+  - when: total_lost >= 1
+    text: "Times you went home early: {total_lost}."
+  - when: total_lost >= 3
+    text: "HR has noticed. HR has a form for noticing."
+
+remarks:
+  - when: coffee_machine_won >= 1
+    text: "The coffee machine has been descaled. It does not thank you."
+  - when: the_printer_won >= 1
+    text: "The printer printed one page. It is framed in the break room."
+  - when: [the_printer_fled >= 1, the_printer_won == 0]
+    text: "The printer remembers you walking away. It remembers everything."
+  - when: the_meeting_won >= 1
+    text: "The meeting has ended. The minutes are mostly about you."
+
+verdicts:
+  - when: [the_meeting_lost >= 1, the_meeting_won == 0]
+    title: "CALENDAR VICTIM"
+    text: "The meeting is still going. It has been moved to Monday."
+  - when: [the_meeting_won >= 1, total_won >= 15]
+    title: "EMPLOYEE OF THE WEEK"
+    text: "There is no plaque. There is a sticky note that says WELL DONE. It is not addressed to you. You take it anyway."
+  - when: total_fled > total_won
+    title: "STRATEGIC AVOIDER"
+    text: "You dodged more than you did. Management calls this focus."
+  - when: total_won >= 8
+    title: "SOLID CONTRIBUTOR"
+    text: "You did the work. Nobody noticed. That is how you know."
+  - title: "STILL THE NEW GUY"
+    text: "You survived your first week. Monday will happen again. It always does."
+
+the_end: "THE END\n\nThanks for clocking in."

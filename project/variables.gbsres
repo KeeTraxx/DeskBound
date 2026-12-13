@@ -102,26 +102,6 @@
       "symbol": "var_bar_temp"
     },
     {
-      "id": "20",
-      "name": "story_flag_coffee",
-      "symbol": "var_story_flag_coffee"
-    },
-    {
-      "id": "21",
-      "name": "story_flag_printer",
-      "symbol": "var_story_flag_printer"
-    },
-    {
-      "id": "22",
-      "name": "story_flag_boss",
-      "symbol": "var_story_flag_boss"
-    },
-    {
-      "id": "23",
-      "name": "loss_count",
-      "symbol": "var_loss_count"
-    },
-    {
       "id": "24",
       "name": "transport",
       "symbol": "var_transport"
@@ -150,6 +130,386 @@
       "id": "29",
       "name": "stats_return",
       "symbol": "var_stats_return"
+    },
+    {
+      "id": "30",
+      "name": "total_won",
+      "symbol": "var_cnt_total_won"
+    },
+    {
+      "id": "31",
+      "name": "total_fled",
+      "symbol": "var_cnt_total_fled"
+    },
+    {
+      "id": "32",
+      "name": "total_lost",
+      "symbol": "var_cnt_total_lost"
+    },
+    {
+      "id": "33",
+      "name": "dog_won",
+      "symbol": "var_cnt_dog_won"
+    },
+    {
+      "id": "34",
+      "name": "dog_fled",
+      "symbol": "var_cnt_dog_fled"
+    },
+    {
+      "id": "35",
+      "name": "dog_lost",
+      "symbol": "var_cnt_dog_lost"
+    },
+    {
+      "id": "36",
+      "name": "grandma_won",
+      "symbol": "var_cnt_grandma_won"
+    },
+    {
+      "id": "37",
+      "name": "grandma_fled",
+      "symbol": "var_cnt_grandma_fled"
+    },
+    {
+      "id": "38",
+      "name": "grandma_lost",
+      "symbol": "var_cnt_grandma_lost"
+    },
+    {
+      "id": "39",
+      "name": "boss_call_won",
+      "symbol": "var_cnt_boss_call_won"
+    },
+    {
+      "id": "40",
+      "name": "boss_call_fled",
+      "symbol": "var_cnt_boss_call_fled"
+    },
+    {
+      "id": "41",
+      "name": "boss_call_lost",
+      "symbol": "var_cnt_boss_call_lost"
+    },
+    {
+      "id": "42",
+      "name": "tractor_won",
+      "symbol": "var_cnt_tractor_won"
+    },
+    {
+      "id": "43",
+      "name": "tractor_fled",
+      "symbol": "var_cnt_tractor_fled"
+    },
+    {
+      "id": "44",
+      "name": "tractor_lost",
+      "symbol": "var_cnt_tractor_lost"
+    },
+    {
+      "id": "45",
+      "name": "construction_won",
+      "symbol": "var_cnt_construction_won"
+    },
+    {
+      "id": "46",
+      "name": "construction_lost",
+      "symbol": "var_cnt_construction_lost"
+    },
+    {
+      "id": "47",
+      "name": "coffee_machine_won",
+      "symbol": "var_cnt_coffee_machine_won"
+    },
+    {
+      "id": "48",
+      "name": "coffee_machine_fled",
+      "symbol": "var_cnt_coffee_machine_fled"
+    },
+    {
+      "id": "49",
+      "name": "coffee_machine_lost",
+      "symbol": "var_cnt_coffee_machine_lost"
+    },
+    {
+      "id": "50",
+      "name": "the_printer_won",
+      "symbol": "var_cnt_the_printer_won"
+    },
+    {
+      "id": "51",
+      "name": "the_printer_fled",
+      "symbol": "var_cnt_the_printer_fled"
+    },
+    {
+      "id": "52",
+      "name": "the_printer_lost",
+      "symbol": "var_cnt_the_printer_lost"
+    },
+    {
+      "id": "53",
+      "name": "the_meeting_won",
+      "symbol": "var_cnt_the_meeting_won"
+    },
+    {
+      "id": "54",
+      "name": "the_meeting_lost",
+      "symbol": "var_cnt_the_meeting_lost"
+    },
+    {
+      "id": "55",
+      "name": "presentation_won",
+      "symbol": "var_cnt_presentation_won"
+    },
+    {
+      "id": "56",
+      "name": "presentation_fled",
+      "symbol": "var_cnt_presentation_fled"
+    },
+    {
+      "id": "57",
+      "name": "presentation_lost",
+      "symbol": "var_cnt_presentation_lost"
+    },
+    {
+      "id": "58",
+      "name": "the_inbox_won",
+      "symbol": "var_cnt_the_inbox_won"
+    },
+    {
+      "id": "59",
+      "name": "the_inbox_fled",
+      "symbol": "var_cnt_the_inbox_fled"
+    },
+    {
+      "id": "60",
+      "name": "the_inbox_lost",
+      "symbol": "var_cnt_the_inbox_lost"
+    },
+    {
+      "id": "61",
+      "name": "backlog_grooming_won",
+      "symbol": "var_cnt_backlog_grooming_won"
+    },
+    {
+      "id": "62",
+      "name": "backlog_grooming_fled",
+      "symbol": "var_cnt_backlog_grooming_fled"
+    },
+    {
+      "id": "63",
+      "name": "backlog_grooming_lost",
+      "symbol": "var_cnt_backlog_grooming_lost"
+    },
+    {
+      "id": "64",
+      "name": "the_contract_won",
+      "symbol": "var_cnt_the_contract_won"
+    },
+    {
+      "id": "65",
+      "name": "the_contract_fled",
+      "symbol": "var_cnt_the_contract_fled"
+    },
+    {
+      "id": "66",
+      "name": "the_contract_lost",
+      "symbol": "var_cnt_the_contract_lost"
+    },
+    {
+      "id": "67",
+      "name": "pair_programming_won",
+      "symbol": "var_cnt_pair_programming_won"
+    },
+    {
+      "id": "68",
+      "name": "pair_programming_fled",
+      "symbol": "var_cnt_pair_programming_fled"
+    },
+    {
+      "id": "69",
+      "name": "pair_programming_lost",
+      "symbol": "var_cnt_pair_programming_lost"
+    },
+    {
+      "id": "70",
+      "name": "appraisal_won",
+      "symbol": "var_cnt_appraisal_won"
+    },
+    {
+      "id": "71",
+      "name": "appraisal_lost",
+      "symbol": "var_cnt_appraisal_lost"
+    },
+    {
+      "id": "72",
+      "name": "funding_round_won",
+      "symbol": "var_cnt_funding_round_won"
+    },
+    {
+      "id": "73",
+      "name": "funding_round_fled",
+      "symbol": "var_cnt_funding_round_fled"
+    },
+    {
+      "id": "74",
+      "name": "funding_round_lost",
+      "symbol": "var_cnt_funding_round_lost"
+    },
+    {
+      "id": "75",
+      "name": "business_meeting_won",
+      "symbol": "var_cnt_business_meeting_won"
+    },
+    {
+      "id": "76",
+      "name": "business_meeting_fled",
+      "symbol": "var_cnt_business_meeting_fled"
+    },
+    {
+      "id": "77",
+      "name": "business_meeting_lost",
+      "symbol": "var_cnt_business_meeting_lost"
+    },
+    {
+      "id": "78",
+      "name": "vacation_request_won",
+      "symbol": "var_cnt_vacation_request_won"
+    },
+    {
+      "id": "79",
+      "name": "vacation_request_fled",
+      "symbol": "var_cnt_vacation_request_fled"
+    },
+    {
+      "id": "80",
+      "name": "vacation_request_lost",
+      "symbol": "var_cnt_vacation_request_lost"
+    },
+    {
+      "id": "81",
+      "name": "standup_won",
+      "symbol": "var_cnt_standup_won"
+    },
+    {
+      "id": "82",
+      "name": "standup_lost",
+      "symbol": "var_cnt_standup_lost"
+    },
+    {
+      "id": "83",
+      "name": "tech_talk_won",
+      "symbol": "var_cnt_tech_talk_won"
+    },
+    {
+      "id": "84",
+      "name": "tech_talk_fled",
+      "symbol": "var_cnt_tech_talk_fled"
+    },
+    {
+      "id": "85",
+      "name": "tech_talk_lost",
+      "symbol": "var_cnt_tech_talk_lost"
+    },
+    {
+      "id": "86",
+      "name": "finance_review_won",
+      "symbol": "var_cnt_finance_review_won"
+    },
+    {
+      "id": "87",
+      "name": "finance_review_fled",
+      "symbol": "var_cnt_finance_review_fled"
+    },
+    {
+      "id": "88",
+      "name": "finance_review_lost",
+      "symbol": "var_cnt_finance_review_lost"
+    },
+    {
+      "id": "89",
+      "name": "the_candidate_won",
+      "symbol": "var_cnt_the_candidate_won"
+    },
+    {
+      "id": "90",
+      "name": "the_candidate_lost",
+      "symbol": "var_cnt_the_candidate_lost"
+    },
+    {
+      "id": "91",
+      "name": "the_beamer_won",
+      "symbol": "var_cnt_the_beamer_won"
+    },
+    {
+      "id": "92",
+      "name": "the_beamer_fled",
+      "symbol": "var_cnt_the_beamer_fled"
+    },
+    {
+      "id": "93",
+      "name": "the_beamer_lost",
+      "symbol": "var_cnt_the_beamer_lost"
+    },
+    {
+      "id": "94",
+      "name": "the_vpn_won",
+      "symbol": "var_cnt_the_vpn_won"
+    },
+    {
+      "id": "95",
+      "name": "the_vpn_fled",
+      "symbol": "var_cnt_the_vpn_fled"
+    },
+    {
+      "id": "96",
+      "name": "the_vpn_lost",
+      "symbol": "var_cnt_the_vpn_lost"
+    },
+    {
+      "id": "97",
+      "name": "the_wifi_won",
+      "symbol": "var_cnt_the_wifi_won"
+    },
+    {
+      "id": "98",
+      "name": "the_wifi_fled",
+      "symbol": "var_cnt_the_wifi_fled"
+    },
+    {
+      "id": "99",
+      "name": "the_wifi_lost",
+      "symbol": "var_cnt_the_wifi_lost"
+    },
+    {
+      "id": "100",
+      "name": "update_required_won",
+      "symbol": "var_cnt_update_required_won"
+    },
+    {
+      "id": "101",
+      "name": "update_required_fled",
+      "symbol": "var_cnt_update_required_fled"
+    },
+    {
+      "id": "102",
+      "name": "update_required_lost",
+      "symbol": "var_cnt_update_required_lost"
+    },
+    {
+      "id": "20",
+      "name": "the_fridge_won",
+      "symbol": "var_cnt_the_fridge_won"
+    },
+    {
+      "id": "21",
+      "name": "the_fridge_fled",
+      "symbol": "var_cnt_the_fridge_fled"
+    },
+    {
+      "id": "22",
+      "name": "the_fridge_lost",
+      "symbol": "var_cnt_the_fridge_lost"
     },
     {
       "id": "187463e7-06bc-4bbc-a3ab-d71ce6328af0__L0",

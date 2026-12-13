@@ -39,6 +39,14 @@
 # player_energy_max are globals owned by the overworld, so they carry across
 # battles. BattleScript only ever subtracts from them.
 #
+# Every enemy is counted automatically: the generator creates <slug>_won,
+# <slug>_lost and (unless can_flee is false) <slug>_fled in
+# project/variables.gbsres, plus total_won / total_fled / total_lost, and the
+# battle bumps them as fights end. <slug> is the name lowercased with spaces as
+# underscores ("The Printer" -> the_printer_won). Renaming an enemy renames
+# its counters. The ending (endings.yaml) and any hand-written script can read
+# them; "the_meeting_won >= 1" is how to ask whether a fight ever happened.
+#
 # Damage ranges are inclusive and may be written as 5, "3-6" or [3, 6].
 # Any text may use {damage}, {player_energy}, {player_energy_max},
 # {enemy_energy}, {enemy_energy_max} and {turn} — they are replaced with
@@ -364,7 +372,6 @@ enemies:
     name: Coffee Machine
     sprite: enemy_coffee_machine.png
     energy: 60
-    win_flag: story_flag_coffee
     intro:
       - "A DIRTY COFFEE MACHINE blocks the counter. It is encrusted."
     look:
@@ -411,7 +418,6 @@ enemies:
     name: The Printer
     sprite: enemy_the_printer.png
     energy: 65
-    win_flag: story_flag_printer
     intro:
       - "THE PRINTER stirs. It has never worked. It is not sorry."
     look:
@@ -459,7 +465,6 @@ enemies:
     name: The Meeting
     sprite: enemy_the_meeting.png
     energy: 105
-    win_flag: story_flag_boss
     can_flee: false
     flee_blocked:
       - "You can't leave. It's in your calendar."

@@ -246,6 +246,29 @@ schedule whether or not you have beaten anything, and the ending reflects what
 you actually got done. There is no failure state, only a Friday with more or
 fewer things crossed off.
 
+### The ending: a report card
+
+Sleeping after Friday sends `home` to the `ending` scene, which runs the
+generated `EndingScript` (authored in `endings.yaml`). It reads the week back
+as a deadpan performance review:
+
+```
+recap     always-on and conditional lines   "Things dealt with: 14."
+remarks   optional per-enemy lines          "The printer remembers you walking away."
+verdict   exactly one, first match wins     EMPLOYEE OF THE WEEK / ... / STILL THE NEW GUY
+THE END   then Reset Variables -> title
+```
+
+Every line reads the outcome counters (§5.2), so the ending is personal without
+needing one hand-written ending per combination: a player who never met the
+Meeting still gets a verdict from the totals alone. The last verdict has no
+condition, so nobody falls through.
+
+The ending is terminal. After THE END, a Reset Variables event zeroes every
+global (the counters, `dayOfWeek`, anything a reward raised) and the game
+returns to the title. Without it the title would lead straight back into the
+ending: nothing else ever resets `dayOfWeek`.
+
 Estimated playtime: 15–20 minutes. Deliberately small — a complete, polished
 short game beats an unfinished sprawling one.
 
@@ -266,7 +289,7 @@ short game beats an unfinished sprawling one.
 | `meeting_room` | TOPDOWN | Boss encounter |
 | `battle` | POINTNCLICK | **Shared battle scene** (see below) |
 | `stats` | POINTNCLICK | Your numbers, on START from anywhere (see §5.7) |
-| `ending` | TOPDOWN | Friday evening. What you got done |
+| `ending` | TOPDOWN | Friday evening. The report card — runs `EndingScript` (§4) |
 
 `home` is both ends of a day: the wake-up that advances `dayOfWeek` and restores
 Energy, and the bed you are sent to when Energy hits 0.
@@ -288,11 +311,19 @@ Enemy:    enemy_id, enemy_energy, enemy_energy_max,
 Battle:   battle_menu_choice, battle_act_choice, battle_power,
           battle_damage, battle_temp, battle_result, battle_turn_count
 Week:     dayOfWeek, transport, commute_time
-Progress: story_flag_coffee, story_flag_printer, story_flag_boss
+Outcomes: <enemy>_won, <enemy>_fled, <enemy>_lost   (one set per enemy)
+          total_won, total_fled, total_lost
 UI:       stats_return
 ```
 
 Notably absent: caffeine/MP and all item counters.
+
+**The outcome counters are generated, not hand-made.** `tools/gen_enemies.py`
+creates one `_won` / `_lost` (and `_fled`, for enemies you can leave) per
+enemy in `enemies.yaml`, plus the three totals, and the generated battle bumps
+them as each fight ends. They replace the old per-boss story flags: "has the
+Meeting been beaten" is `the_meeting_won >= 1`. Nothing resets them until the
+ending does (§4).
 
 **`player_energy` belongs to the overworld, not the battle.** `BattleScript`
 subtracts damage from it and adds a win's reward to it, but never initialises
@@ -519,8 +550,9 @@ Your Energy hits 0.
 ```
 
 The battle ends (`battle_result = 3`), says its line, and calls the
-`player_fainted` hook — the `Faint` script — which is what walks you home. Anything already beaten stays beaten — the story flags
-are what persist. The enemy you collapsed against, though, is back at full
+`player_fainted` hook — the `Faint` script — which is what walks you home. Anything already beaten stays beaten — the outcome
+counters are what persist, and the loss itself is counted (`<enemy>_lost`,
+`total_lost`) before the hook runs. The enemy you collapsed against, though, is back at full
 Energy tomorrow: `BattleScript` re-initialises enemy Energy at the start of
 every fight. Persisting per-enemy damage would need a variable per enemy, and
 the week already provides the difficulty relief that partial damage used to.

@@ -10,7 +10,7 @@ for the full game design.
 
 Playable vertical slice with **placeholder art**:
 
-- Title screen → office floor → three battles → ending
+- Title screen → a five-day week of commutes and office fights → a report-card ending
 - Complete turn-based battle system (ACT / LOOK / FLEE, four verbs)
 - Three enemies, each with unique per-verb responses and their own move sets
 - Comedic loss handling — you go home early, never a game over
@@ -97,7 +97,76 @@ to.
 The overworld starts a fight the way it already does: set `enemy_id`, push
 scene state, switch to the battle scene. `BattleScript` reads `enemy_id`, sets
 the enemy sprite and stats, runs the fight, sets `battle_result`
-(1 = win, 2 = fled, 3 = lost) plus the enemy's `win_flag`, and pops back.
+(1 = win, 2 = fled, 3 = lost), bumps the matching outcome counter (below), and
+pops back.
+
+### Outcome counters
+
+Every enemy is counted. The generator creates, in `project/variables.gbsres`:
+
+| Variable | Goes up by 1 when |
+|---|---|
+| `<slug>_won` / `total_won` | you defeat that enemy |
+| `<slug>_fled` / `total_fled` | you successfully flee it (not created for `can_flee: false` enemies) |
+| `<slug>_lost` / `total_lost` | your Energy runs out against it — counted *before* the `player_fainted` hook runs |
+
+`<slug>` is the enemy's name lowercased with spaces as underscores
+(`The Printer` → `the_printer_won`). Failed and blocked flee attempts count
+nothing. Nothing resets the counters during the week, so "did this fight ever
+happen" is just `the_meeting_won >= 1` — from `endings.yaml` or from any
+hand-written script.
+
+These are the **only** variables the tool creates or deletes. It recognises its
+own by the `var_cnt_` symbol prefix and leaves every other variable exactly as
+the GUI wrote it. Renaming an enemy renames its counters. A new counter takes
+the lowest id that is neither named nor referenced anywhere under `project/`.
+Two situations stop the run instead of guessing: a hand-made variable already
+using a counter's name, and a counter that no longer matches an enemy but is
+still referenced by a hand-written file (remove the reference first, or its id
+could later be handed to a different counter). **Run the tool with GB Studio
+closed** — it rewrites a file the GUI also saves.
+
+### The ending
+
+[`endings.yaml`](endings.yaml) is the Friday-night report card. The same
+`gen_enemies.py` run compiles it into a custom script, **`EndingScript`**
+(`project/scripts/endingscript.gbsres`). Add it to the `ending` scene's On Init
+after `AttachStatsButton`. If `endings.yaml` is missing, the script simply isn't
+generated.
+
+```yaml
+recap:                                    # shown in order; plain text always shows
+  - "Friday, 17:00. The week is over."
+  - when: total_fled >= 1
+    text: "Things walked away from: {total_fled}."
+remarks:                                  # same shape; per-enemy asides
+  - when: the_printer_won >= 1
+    text: "The printer printed one page."
+verdicts:                                 # exactly one shown: the first that matches
+  - when: [the_meeting_won >= 1, total_won >= 15]
+    title: "EMPLOYEE OF THE WEEK"
+    text: "There is no plaque."
+  - title: "STILL THE NEW GUY"            # last one: no `when`, catches everyone
+    text: "Monday will happen again."
+the_end: "THE END"                        # optional; this is the default
+```
+
+- **Conditions** are one comparison each — `<variable> <op> <number or
+  variable>`, with `==` `!=` `<` `<=` `>` `>=` — and a list means *all of*.
+  There is no OR: put the alternatives in separate verdicts, since order
+  already decides.
+- **Any global** may be tested or printed (`{total_won}`), but the counters are
+  what the ending is for. An unknown variable or placeholder, a malformed
+  condition, a missing fallback, or a fallback that isn't last all fail the
+  generator, naming the entry.
+- **Text** is wrapped and paged exactly like enemy text; a list of strings is
+  variants.
+- **After THE END**, `EndingScript` runs Reset Variables — every global back to
+  0 — and switches to the scene named `Title`, so a new game is a fresh week.
+
+`--simulate` plays the ending too: it prints the full report card for an empty
+week, then how often each verdict comes up across random weeks. Treat the
+percentages as rough, since the random weeks are far busier than a real one.
 
 ### Battle rewards
 
@@ -158,9 +227,9 @@ GB Studio variable interpolation.
 
 > **Editing caution:** `BattleScript` and `SetBar` are rewritten wholesale on
 > every run — edit `enemies.yaml`, not them. Everything else, scenes and actors
-> included, is yours to edit in the GUI; the tool never opens those files. Nor
-> does it touch `project/variables.gbsres` — the globals it needs (`enemy_id`,
-> `battle_result`, …) must already exist there.
+> included, is yours to edit in the GUI; the tool never writes those files. In
+> `project/variables.gbsres` it only manages the outcome counters above — the
+> globals it needs (`enemy_id`, `battle_result`, …) must already exist there.
 
 ### Resource layout matters
 
@@ -389,8 +458,9 @@ Besides the CI build above, two checks cover the parts a compiler can't:
 
 **`gen_enemies.py --dry-run` validates the data**: unknown sprite names,
 missing or backwards damage ranges, duplicate enemy ids, actions an enemy
-doesn't answer for, `win_flag`s that aren't real variables, and unknown keys
-all fail loudly with the offending enemy named. The event JSON it emits was
+doesn't answer for, counter names that clash with hand-made variables, and
+unknown keys all fail loudly with the offending enemy named. Nothing is
+written until every check has passed. The event JSON it emits was
 checked against GB Studio 4.2.0's own event definitions and the TypeBox
 `ScriptResource` schema.
 

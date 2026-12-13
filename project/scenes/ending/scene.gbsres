@@ -34,6 +34,13 @@
         }
       },
       "id": "fb73b438-958a-5ae8-bcae-33b8349fc1ad"
+    },
+    {
+      "command": "EVENT_CALL_CUSTOM_EVENT",
+      "args": {
+        "customEventId": "23932ced-a112-59b5-a38e-f160436668b1"
+      },
+      "id": "59ffff14-ef40-5b3e-a341-8578ea85f8c2"
     }
   ],
   "playerHit1Script": [],
